@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brian Irungu Njuguna</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image:url('SNIP.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        nav {
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.9), rgba(50, 50, 50, 0.9));
+            padding: 15px 0;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin: 0 25px;
+            font-size: 1.2em;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        nav a:hover, nav a.active {
+            background-color: #ff6b6b;
+            color: #000;
+            transform: scale(1.1);
+        }
+        .content {
+            margin-top: 100px; /* Adjusted for fixed nav */
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        section {
+            display: none; /* Hide sections by default */
+            padding: 60px 30px;
+            background: rgba(0, 0, 0, 0.85);
+            margin: 20px auto;
+            max-width: 1200px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        section.active {
+            display: block; /* Show active section */
+        }
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #ff6b6b;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        .services, .portfolio {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        .service, .portfolio-item {
+            width: 300px;
+            margin: 20px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .service:hover, .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+        .service h3, .portfolio-item h3 {
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.95), rgba(30, 30, 30, 0.95));
+            box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.5);
+        }
+        .photo-ring {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            overflow: hidden;
+            animation: rotate 6s linear infinite;
+            border: 5px solid #ff6b6b;
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+        }
+        .photo-ring img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        footer h1 {
+            font-size: 3em;
+            margin: 20px 0;
+            color: #ff6b6b;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        .description {
+            font-size: 1.3em;
+            margin: 20px 0;
+            color: #cccccc;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .social-icons {
+            margin: 30px 0;
+        }
+        .social-icons a {
+            color: #ffffff;
+            font-size: 2.5em;
+            margin: 0 20px;
+            text-decoration: none;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .social-icons a:hover {
+            color: #ff6b6b;
+            transform: scale(1.2);
+        }
+        .contact-info {
+            font-size: 1.2em;
+            margin: 20px 0;
+            color: #cccccc;
+        }
+        .download-cv {
+            margin: 30px 0;
+        }
+        .download-cv button {
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.3em;
+            border: none;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        .download-cv button:hover {
+            background: linear-gradient(45deg, #ffa500, #ff6b6b);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.6);
+        }
+        /* Form styling */
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        form label {
+            display: block;
+            margin-top: 15px;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+        form input, form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 2px solid #ff6b6b;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1em;
+        }
+        form input::placeholder, form textarea::placeholder {
+            color: #cccccc;
+        }
+        form button {
+            background: #ff6b6b;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin-top: 20px;
+            transition: background 0.3s ease;
+        }
+        form button:hover {
+            background: #ffa500;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#services" class="nav-link active" data-section="services">Services</a>
+        <a href="#portfolio" class="nav-link" data-section="portfolio">Portfolio</a>
+        <a href="#contacts" class="nav-link" data-section="contacts">Contacts</a>
+    </nav>
+
+    <div class="content">
+        <section id="services" class="active">
+            <h2>Services I Offer</h2>
+            <div class="services">
+                <div class="service">
+                    <h3>Web Development</h3>
+                    <p>Building responsive and dynamic websites using HTML, CSS, JavaScript, and more.</p>
+                </div>
+                <div class="service">
+                    <h3>Graphic Design&Document Editing</h3>
+                    <p>Creating stunning visuals and branding for your projects and making sure you have your documents on hand.</p>
+                </div>
+                <div class="service">
+                    <h3>Consulting</h3>
+                    <p>Providing expert advice on tech solutions and strategies.</p>
+                </div>
+                <!-- Add more services as needed -->
+            </div>
+        </section>
+
+        <section id="portfolio">
+            <h2>Portfolio</h2>
+            <div class="portfolio">
+                <div class="portfolio-item">
+                    <img src="coding.png" alt="Project 1" style="width:100%; height:200px; object-fit:cover; border-radius:10px;"> <!-- Replace with actual project images -->
+                    <h3>Project 1 CONDING</h3>
+                    <p>I create custom software and websites by writing clean, efficient code that brings your ideas to life. Whether it's building apps, fixing bugs, or developing secure systems, I use languages like Python, JavaScript, and more to make things work smoothly and reliably. Let me code your vision into reality and keep your projects running strong. Reach me through my number +254112002642 for more info</p>
+                </div>
+                <div class="portfolio-item">
+                    <img src="document edit.png" alt="Project 2" style="width:100%; height:200px; object-fit:cover; border-radius:10px;">
+                    <h3>Project 2 DOCUMENTS EDITING&STAFF</h3>
+                    <p>I help turn rough drafts into clear, professional documents that get your message across, and I also enhance photos to make them look polished and eye-catching. Whether it's fixing up reports, proposals, or written work, or retouching images for better quality, I make sure everything is error-free, easy to read, and a bit more creative. Let me make your words and visuals shine and leave a great impression on readers</p>
+                </div>
+                <!-- Add more portfolio items as needed -->
+            </div>
+        </section>
+
+        <section id="contacts">
+            <h2>Contact Me</h2>
+            <p>Get in touch for collaborations or inquiries.</p>
+            <form action="#" method="post"> <!-- Replace with actual form handling -->
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" placeholder="Your Name" required>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Your Email" required>
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+    </div>
+
+    <footer>
+        <div class="photo-ring">
+            <img src="c:\Users\irung\Desktop\mkopa.png" alt="Brian Irungu"> <!-- Replace with your actual photo URL -->
+        </div>
+        <h1>BRIAN IRUNGU</h1>
+        <p class="description">Passionate Developer specializing in cybersecurity, ethical hacking, and innovative web solutions. Turning ideas into secure, cutting-edge digital experiences.</p>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/profile.php?id=100091986189191" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://wa.me/0112002642" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <div class="contact-info">
+            Email✉️:irungubrayan254@.com | 📱📞: +254112002642<!-- Replace with your actual contact info -->
+        </div>
+        <div class="download-cv">
+            <button onclick="window.open('c:\Users\irung\Desktop\my web\DOC\IRUNGU SON;S CV.docx', '_blank')">DOWNLOAD MY CV</button> <!-- Replace with actual CV URL -->
+        </div>
+        <p>&copy; 2023 Brian Irungu. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Function to show/hide sections
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active');
+            });
+            // Show the selected section
+            document.getElementById(sectionId).classList.add('active');
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[data-section="${sectionId}"]`).classList.add('active');
+        }
+
+        // Add event listeners to nav links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('data-section');
+                showSection(sectionId);
+            });
+        });
+
+        // Optional JavaScript for form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Message sent!'); // Replace with actual submission logic
+        });
+    </script>
+</body>
+</html>
